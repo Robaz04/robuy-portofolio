@@ -1,11 +1,11 @@
 <template>
   <Transition name="fade">
-    <div 
-      v-if="isLoading" 
+    <div
+      v-if="isLoading"
       class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#161021]"
     >
       <div class="spinner">
-        <div class="Spinner"></div>
+        <div class="Spinner" />
       </div>
     </div>
   </Transition>

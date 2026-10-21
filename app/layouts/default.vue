@@ -4,9 +4,15 @@
       <BackgroundNebulaBackground />
     </ClientOnly>
 
-    <UiNavbar :active-view="currentView" @navigate="handleNavigate" />
+    <UiNavbar
+      :active-view="currentView"
+      @navigate="handleNavigate"
+    />
 
-    <Transition :name="transitionName" mode="out-in">
+    <Transition
+      :name="transitionName"
+      mode="out-in"
+    >
       <main
         v-if="currentView === 'home'"
         key="home"
@@ -14,7 +20,7 @@
           'transition-all duration-1000 delay-300 min-h-screen bg-transparent flex flex-col items-center w-full px-5 md:px-6',
           isLoading
             ? 'opacity-0 scale-95 blur-sm'
-            : 'opacity-100 scale-100 blur-0',
+            : 'opacity-100 scale-100 blur-0'
         ]"
       >
         <slot />
@@ -36,7 +42,7 @@
         class="min-h-screen bg-transparent flex flex-col items-center w-full px-5 md:px-6"
       >
         <div class="w-full max-w-[1200px] mx-auto pt-20">
-          <SectionsProjectSection @navigate="handleNavigate"/>
+          <SectionsProjectSection @navigate="handleNavigate" />
         </div>
       </main>
 

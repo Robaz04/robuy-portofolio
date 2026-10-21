@@ -1,7 +1,7 @@
 <template>
   <section
-    class="scroll-section min-h-screen w-full flex flex-col relative pt-20 pb-8"
     id="home"
+    class="scroll-section min-h-screen w-full flex flex-col relative pt-20 pb-8"
   >
     <!-- Grid konten utama — flex-grow agar mengisi sisa ruang -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center flex-grow">
@@ -14,9 +14,7 @@
           <span
             class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(208,188,255,0.8)]"
           />
-          <span class="text-sm text-on-surface-variant font-label-md"
-            >Open to collaborate</span
-          >
+          <span class="text-sm text-on-surface-variant font-label-md">Open to collaborate</span>
         </div>
 
         <!-- Name -->
@@ -49,16 +47,16 @@
         >
           <!-- Tombol View My Work -->
           <button
-            @click="navigateTo('projects')"
             class="bg-gradient-to-r from-inverse-primary to-primary text-on-primary hover:text-black px-8 py-3 rounded-full font-label-md text-label-md hover:shadow-[0_0_20px_rgba(109,59,215,0.4)] transition-all duration-300 text-center cursor-pointer"
+            @click="navigateTo('projects')"
           >
             View My Work
           </button>
 
           <!-- Tombol Get In Touch -->
           <button
-            @click="navigateTo('contact')"
             class="bg-transparent border border-primary text-primary px-8 py-3 rounded-full font-label-md text-label-md hover:bg-primary/10 transition-colors duration-300 text-center cursor-pointer"
+            @click="navigateTo('contact')"
           >
             Get In Touch
           </button>
@@ -82,12 +80,12 @@
           <div
             class="absolute inset-[-2px] rounded-2xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 flex items-center justify-center"
           >
-            <div class="animated-cosmic-border"></div>
+            <div class="animated-cosmic-border" />
           </div>
 
           <div
             class="absolute inset-4 bg-gradient-to-tr from-purple-500 to-fuchsia-500 rounded-2xl opacity-0 group-hover:opacity-40 group-hover:blur-2xl transition-all duration-500 -z-20"
-          ></div>
+          />
 
           <div
             class="w-full h-full rounded-2xl overflow-hidden inner-card-shadow transform-3d bg-[#161021]"
@@ -102,15 +100,15 @@
           <div
             class="absolute inset-0 pointer-events-none rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 mix-blend-overlay"
             :style="shineStyle"
-          ></div>
+          />
         </div>
       </div>
     </div>
 
     <!-- Scroll indicator -->
     <div
-      @click="scrollToAbout"
       class="flex items-center justify-center pt-6 pb-2 animate-bounce-slow cursor-pointer"
+      @click="scrollToAbout"
     >
       <div
         class="relative p-[2px] rounded-full overflow-hidden flex items-center justify-center before:content-[''] before:absolute before:w-[300%] before:h-[300%] before:bg-[conic-gradient(from_0deg,#00d2ff,#9d4edd,#00d2ff)] before:animate-[spin_4s_linear_infinite] hover:scale-105 transition-all duration-300 hover:shadow-[0_0_25px_rgba(157,78,221,0.45)] shadow-[0_0_20px_rgba(157,78,221,0.3)]"
@@ -120,8 +118,7 @@
         >
           <span
             class="material-symbols-outlined text-4xl text-primary animate-pulse"
-            >keyboard_arrow_down</span
-          >
+          >keyboard_arrow_down</span>
           <h3
             class="font-bold text-lg tracking-wide bg-gradient-to-r from-[#00d2ff] to-[#9d4edd] bg-clip-text text-transparent"
           >
@@ -134,94 +131,94 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, inject } from "vue";
+import { ref, computed, onMounted, onUnmounted, inject } from 'vue'
 
 // Tangkap fungsi navigasi dari layout default
-const navigateTo = inject("globalNavigate");
+const navigateTo = inject('globalNavigate')
 
 const scrollToAbout = () => {
   // Mencari elemen berkode ID 'about' di seluruh halaman web
-  const target = document.getElementById("about");
+  const target = document.getElementById('about')
   if (target) {
     target.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+      behavior: 'smooth',
+      block: 'start'
+    })
   }
-};
+}
 
 const roles = [
-  "Web Developer",
-  "Software Engineer",
-  "Data Enthusiast",
-  "ML Explorer",
-];
-const currentRole = ref(roles[0]);
-let interval = null;
+  'Web Developer',
+  'Software Engineer',
+  'Data Enthusiast',
+  'ML Explorer'
+]
+const currentRole = ref(roles[0])
+let interval = null
 
 onMounted(() => {
-  let i = 0;
+  let i = 0
   interval = setInterval(() => {
-    i = (i + 1) % roles.length;
-    currentRole.value = roles[i];
-  }, 4000);
-});
+    i = (i + 1) % roles.length
+    currentRole.value = roles[i]
+  }, 4000)
+})
 
-onUnmounted(() => clearInterval(interval));
+onUnmounted(() => clearInterval(interval))
 
 // tilt effect
-const tiltCard = ref(null);
-const rotateX = ref(0);
-const rotateY = ref(0);
-const shineX = ref(0);
-const shineY = ref(0);
-const isHovered = ref(false);
+const tiltCard = ref(null)
+const rotateX = ref(0)
+const rotateY = ref(0)
+const shineX = ref(0)
+const shineY = ref(0)
+const isHovered = ref(false)
 
 // Menghitung refleksi kilatan cahaya (shine effect) berdasarkan posisi mouse
 const shineStyle = computed(() => {
-  if (!isHovered.value) return {};
+  if (!isHovered.value) return {}
   return {
-    background: `radial-gradient(circle 200px at ${shineX.value}px ${shineY.value}px, rgba(255,255,255,0.15), transparent)`,
-  };
-});
+    background: `radial-gradient(circle 200px at ${shineX.value}px ${shineY.value}px, rgba(255,255,255,0.15), transparent)`
+  }
+})
 
 const handleMouseMove = (e) => {
-  const card = tiltCard.value;
-  if (!card) return;
+  const card = tiltCard.value
+  if (!card) return
 
-  const rect = card.getBoundingClientRect();
+  const rect = card.getBoundingClientRect()
 
   // Posisi absolut mouse di dalam kartu
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
+  const x = e.clientX - rect.left
+  const y = e.clientY - rect.top
 
-  shineX.value = x;
-  shineY.value = y;
+  shineX.value = x
+  shineY.value = y
 
   // Normalisasi posisi menjadi rentang -0.5 sampai 0.5
-  const normalizedX = x / rect.width - 0.5;
-  const normalizedY = y / rect.height - 0.5;
+  const normalizedX = x / rect.width - 0.5
+  const normalizedY = y / rect.height - 0.5
 
   // Maksimal kemiringan (15 derajat). Kalibrasi arah rotasi agar terasa "ditekan"
-  rotateX.value = -(normalizedY * 20).toFixed(2); // Batas kemiringan sumbu X
-  rotateY.value = (normalizedX * 20).toFixed(2); // Batas kemiringan sumbu Y
+  rotateX.value = -(normalizedY * 20).toFixed(2) // Batas kemiringan sumbu X
+  rotateY.value = (normalizedX * 20).toFixed(2) // Batas kemiringan sumbu Y
 
   // Terapkan transformasi langsung via style untuk performa 60FPS yang smooth
-  card.style.transform = `perspective(1000px) rotateX(${rotateX.value}deg) rotateY(${rotateY.value}deg) scale3d(1.02, 1.02, 1.02)`;
-};
+  card.style.transform = `perspective(1000px) rotateX(${rotateX.value}deg) rotateY(${rotateY.value}deg) scale3d(1.02, 1.02, 1.02)`
+}
 
 const handleMouseEnter = () => {
-  isHovered.value = true;
-};
+  isHovered.value = true
+}
 
 const handleMouseLeave = () => {
-  isHovered.value = false;
-  const card = tiltCard.value;
-  if (!card) return;
+  isHovered.value = false
+  const card = tiltCard.value
+  if (!card) return
 
-  card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-  card.style.transition = "transform 0.5s ease-out";
-};
+  card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`
+  card.style.transition = 'transform 0.5s ease-out'
+}
 </script>
 
 <style scoped>

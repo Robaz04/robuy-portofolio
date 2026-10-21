@@ -17,7 +17,7 @@ export function useScrollFade(selector = '.scroll-section') {
         })
       },
       {
-        threshold: 0.15,       // trigger saat 15% section terlihat
+        threshold: 0.15, // trigger saat 15% section terlihat
         rootMargin: '0px'
       }
     )

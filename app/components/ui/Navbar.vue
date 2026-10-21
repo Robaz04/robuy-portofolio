@@ -28,7 +28,7 @@
             'font-label-md text-label-md transition-all pb-1 border-b-2 cursor-pointer',
             activeView === item.view
               ? 'text-primary border-primary scale-110'
-              : 'text-on-surface-variant border-transparent hover:text-primary hover:border-primary',
+              : 'text-on-surface-variant border-transparent hover:text-primary hover:border-primary'
           ]"
           @click="emit('navigate', item.view)"
         >
@@ -45,8 +45,8 @@
 
       <!-- Tombol Hamburger (Otomatis di kanan saat HP, ditambahkan event click) -->
       <button
-        @click="isOpen = true"
         class="md:hidden text-on-surface cursor-pointer flex items-center justify-center p-1"
+        @click="isOpen = true"
       >
         <span class="material-symbols-outlined">menu</span>
       </button>
@@ -56,20 +56,23 @@
   <!-- Backdrop Gelap saat Menu HP Terbuka -->
   <div
     v-if="isOpen"
-    @click="isOpen = false"
     class="fixed inset-0 bg-black/50 z-50 md:hidden backdrop-blur-sm transition-opacity"
-  ></div>
+    @click="isOpen = false"
+  />
 
   <!-- Aside Navigation Menu untuk HP -->
   <aside
     :class="[
       'fixed top-0 right-0 h-full w-[250px] bg-surface z-50 p-6 shadow-2xl transform transition-transform duration-300 md:hidden flex flex-col',
-      isOpen ? 'translate-x-0' : 'translate-x-full',
+      isOpen ? 'translate-x-0' : 'translate-x-full'
     ]"
   >
     <!-- Tombol Close di dalam Aside -->
     <div class="flex justify-end mb-8">
-      <button @click="isOpen = false" class="text-on-surface cursor-pointer">
+      <button
+        class="text-on-surface cursor-pointer"
+        @click="isOpen = false"
+      >
         <span class="material-symbols-outlined">close</span>
       </button>
     </div>
@@ -83,7 +86,7 @@
           'text-left font-label-md text-lg py-2 border-b transition-all cursor-pointer',
           activeView === item.view
             ? 'text-primary border-primary pl-2'
-            : 'text-on-surface-variant border-transparent hover:text-primary',
+            : 'text-on-surface-variant border-transparent hover:text-primary'
         ]"
         @click="handleMobileNavigate(item.view)"
       >
@@ -106,27 +109,27 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue'
 
 defineProps({
-  activeView: { type: String, default: "home" },
-});
+  activeView: { type: String, default: 'home' }
+})
 
-const emit = defineEmits(["navigate"]);
+const emit = defineEmits(['navigate'])
 
 const navItems = [
-  { label: "Home", view: "home" },
-  { label: "Experiences", view: "experiences" },
-  { label: "Projects", view: "projects" },
-  { label: "Contact", view: "contact" },
-];
+  { label: 'Home', view: 'home' },
+  { label: 'Experiences', view: 'experiences' },
+  { label: 'Projects', view: 'projects' },
+  { label: 'Contact', view: 'contact' }
+]
 
 // State tambahan untuk mengontrol buka/tutup menu HP
-const isOpen = ref(false);
+const isOpen = ref(false)
 
 // Fungsi untuk navigasi di HP (pindah halaman sekaligus menutup aside)
 const handleMobileNavigate = (view) => {
-  emit("navigate", view);
-  isOpen.value = false;
-};
+  emit('navigate', view)
+  isOpen.value = false
+}
 </script>

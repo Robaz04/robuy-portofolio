@@ -1,8 +1,5 @@
 export default defineNuxtConfig({
-  runtimeConfig: {
-    resendApiKey: process.env.RESEND_API_KEY,
-    contactEmail: process.env.CONTACT_EMAIL
-  },
+
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
@@ -13,37 +10,14 @@ export default defineNuxtConfig({
     enabled: true
   },
 
-  css: ['~/assets/css/main.css'],
-  icon: {
-    customCollections: [{
-      prefix: 'custom',
-      dir: './app/assets/icons'
-    }]
-  },
-
-  routeRules: {
-    '/': { prerender: true }
-  },
-
-  compatibilityDate: '2025-01-15',
-
-  eslint: {
-    config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  },
-
   app: {
     head: {
-      title: 'Robby Azwan | Full Stack Web Developer', 
+      title: 'Robby Azwan | Full Stack Web Developer',
       link: [
-        { 
-          rel: 'icon', 
-          type: 'image/x-icon', 
-          href: '/images/logos/logo.webp'  
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          href: '/images/logos/logo.webp'
         },
         {
           rel: 'preconnect',
@@ -60,5 +34,31 @@ export default defineNuxtConfig({
         }
       ]
     }
+  },
+
+  css: ['~/assets/css/main.css'], runtimeConfig: {
+    resendApiKey: process.env.RESEND_API_KEY,
+    contactEmail: process.env.CONTACT_EMAIL
+  },
+
+  routeRules: {
+    '/': { prerender: true }
+  },
+
+  compatibilityDate: '2025-01-15',
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  },
+  icon: {
+    customCollections: [{
+      prefix: 'custom',
+      dir: './app/assets/icons'
+    }]
   }
 })

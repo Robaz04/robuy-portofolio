@@ -1,5 +1,8 @@
 <template>
-  <canvas ref="canvas" class="particle-canvas" />
+  <canvas
+    ref="canvas"
+    class="particle-canvas"
+  />
 </template>
 
 <script setup>
@@ -18,10 +21,10 @@ function makeCircleTexture(size = 64) {
   const ctx = c.getContext('2d')
   const r = size / 2
   const grad = ctx.createRadialGradient(r, r, 0, r, r, r)
-  grad.addColorStop(0,   'rgba(255,255,255,1)')
+  grad.addColorStop(0, 'rgba(255,255,255,1)')
   grad.addColorStop(0.3, 'rgba(255,255,255,0.8)')
   grad.addColorStop(0.7, 'rgba(255,255,255,0.15)')
-  grad.addColorStop(1,   'rgba(255,255,255,0)')
+  grad.addColorStop(1, 'rgba(255,255,255,0)')
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, size, size)
   return new THREE.CanvasTexture(c)
@@ -33,30 +36,30 @@ function makeNebulaTexture(color, size = 512) { // 1. Naikkan size ke 512 untuk 
   c.width = c.height = size
   const ctx = c.getContext('2d')
   const r = size / 2
-  
+
   const col = new THREE.Color(color)
   const rgb = `${col.r * 255 | 0},${col.g * 255 | 0},${col.b * 255 | 0}`
-  
+
   const grad = ctx.createRadialGradient(r, r, 0, r, r, r)
-  
+
   // 2. Kunci rahasianya: Distribusi warna melandai secara eksponensial
-grad.addColorStop(0,   `rgba(${rgb}, 0.30)`) // Pusat lebih tebal/terang
-grad.addColorStop(0.15,`rgba(${rgb}, 0.15)`) // Langsung drop di awal agar tidak membentuk lingkaran keras
-grad.addColorStop(0.4, `rgba(${rgb}, 0.06)`) 
-grad.addColorStop(0.7, `rgba(${rgb}, 0.01)`) // Menyisakan bias sangat tipis yang luas
-grad.addColorStop(0.8, `rgba(${rgb}, 0)`)    // Sudah mati total di 80%
-grad.addColorStop(1,   `rgba(${rgb}, 0)`)    // Buffer kosong 20% agar tepinya dijamin ga kepotong
-  
+  grad.addColorStop(0, `rgba(${rgb}, 0.30)`) // Pusat lebih tebal/terang
+  grad.addColorStop(0.15, `rgba(${rgb}, 0.15)`) // Langsung drop di awal agar tidak membentuk lingkaran keras
+  grad.addColorStop(0.4, `rgba(${rgb}, 0.06)`)
+  grad.addColorStop(0.7, `rgba(${rgb}, 0.01)`) // Menyisakan bias sangat tipis yang luas
+  grad.addColorStop(0.8, `rgba(${rgb}, 0)`) // Sudah mati total di 80%
+  grad.addColorStop(1, `rgba(${rgb}, 0)`) // Buffer kosong 20% agar tepinya dijamin ga kepotong
+
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, size, size)
-  
+
   const texture = new THREE.CanvasTexture(c)
-  
+
   // 3. Matikan Mipmapping & Atur Filtering agar interpolasi blur-nya sempurna
   texture.generateMipmaps = false
   texture.minFilter = THREE.LinearFilter
   texture.magFilter = THREE.LinearFilter
-  
+
   return texture
 }
 
@@ -65,15 +68,15 @@ function addNebula(color, x, y, z, scale) {
     map: makeNebulaTexture(color),
     transparent: true,
     blending: THREE.AdditiveBlending,
-    depthWrite: false,
+    depthWrite: false
   })
   const sprite = new THREE.Sprite(mat)
   sprite.position.set(x, y, z)
   sprite.scale.set(scale, scale, 1)
-  
+
   // Tambahkan ini: Putar sprite secara acak agar tumpukan gas terlihat natural
   sprite.material.rotation = Math.random() * Math.PI * 2
-  
+
   scene.add(sprite)
   return sprite
 }
@@ -105,15 +108,17 @@ onMounted(() => {
     new THREE.Color('#a78bfa'),
     new THREE.Color('#d946ef'),
     new THREE.Color('#c084fc'),
-    new THREE.Color('#e9d5ff'),
+    new THREE.Color('#e9d5ff')
   ]
 
   for (let i = 0; i < COUNT; i++) {
-    positions[i * 3]     = (Math.random() - 0.5) * 60
+    positions[i * 3] = (Math.random() - 0.5) * 60
     positions[i * 3 + 1] = (Math.random() - 0.5) * 60
     positions[i * 3 + 2] = (Math.random() - 0.5) * 40
     const col = palette[Math.floor(Math.random() * palette.length)]
-    colors[i * 3] = col.r; colors[i * 3 + 1] = col.g; colors[i * 3 + 2] = col.b
+    colors[i * 3] = col.r
+    colors[i * 3 + 1] = col.g
+    colors[i * 3 + 2] = col.b
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -121,28 +126,28 @@ onMounted(() => {
 
   const pMat = new THREE.PointsMaterial({
     size: 0.35,
-    map: makeCircleTexture(64),  // ← kunci: texture lingkaran
+    map: makeCircleTexture(64), // ← kunci: texture lingkaran
     vertexColors: true,
     transparent: true,
     opacity: 0.85,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    sizeAttenuation: true,
+    sizeAttenuation: true
   })
 
   particleSystem = new THREE.Points(geometry, pMat)
   scene.add(particleSystem)
 
   // Nebula — kiri atas dan kanan bawah
-nebulae = [
-  addNebula('#6d28d9', -30,  12, -15, 55), // dari 28 ke 38
-  addNebula('#9333ea', -27,  8, -18, 40), // dari 20 ke 28
-  addNebula('#7c3aed',  26, -12, -12, 34), // dari 24 ke 34
-  addNebula('#c026d3',  30, -16, -20, 30), // dari 18 ke 26
-  addNebula('#a855f7', -48, -18, -14, 15),
-  addNebula('#a855f7', 48, 14, -14, 15),
-  addNebula('#d946ef', -6, -30, -25, 50)
-]
+  nebulae = [
+    addNebula('#6d28d9', -30, 12, -15, 55), // dari 28 ke 38
+    addNebula('#9333ea', -27, 8, -18, 40), // dari 20 ke 28
+    addNebula('#7c3aed', 26, -12, -12, 34), // dari 24 ke 34
+    addNebula('#c026d3', 30, -16, -20, 30), // dari 18 ke 26
+    addNebula('#a855f7', -48, -18, -14, 15),
+    addNebula('#a855f7', 48, 14, -14, 15),
+    addNebula('#d946ef', -6, -30, -25, 50)
+  ]
 
   const onResize = () => {
     const w = window.innerWidth, h = window.innerHeight

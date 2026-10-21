@@ -1,5 +1,8 @@
 <template>
-  <section class="w-full pt-20 pb-stack-lg" id="contact">
+  <section
+    id="contact"
+    class="w-full pt-20 pb-stack-lg"
+  >
     <!-- Header -->
 
     <div>
@@ -31,8 +34,13 @@
         >
           <!-- Blok Lokasi -->
           <div class="flex items-center justify-center gap-2 text-on-surface">
-            <UIcon name="i-custom-indonesia" class="w-5 h-5" />
-            <p class="text-base font-normal">Jakarta, Indonesia</p>
+            <UIcon
+              name="i-custom-indonesia"
+              class="w-5 h-5"
+            />
+            <p class="text-base font-normal">
+              Jakarta, Indonesia
+            </p>
           </div>
 
           <!-- Blok Universitas (Pekerjaan) -->
@@ -42,7 +50,9 @@
               alt="UNPAD Logo"
               class="w-6 h-6 object-contain"
             />
-            <p class="text-base font-normal">Padjadjaran University</p>
+            <p class="text-base font-normal">
+              Padjadjaran University
+            </p>
           </div>
         </div>
         <div class="space-y-4">
@@ -53,7 +63,10 @@
             <div
               class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             >
-              <UIcon name="i-custom-google" class="w-8 h-8" />
+              <UIcon
+                name="i-custom-google"
+                class="w-8 h-8"
+              />
             </div>
             <div>
               <p class="text-xs text-on-surface-variant mb-1">Email</p>
@@ -68,8 +81,7 @@
             >
               <span
                 class="material-symbols-outlined text-[18px] transform group-hover:translate-x-0.5 transition-transform"
-                >arrow_forward</span
-              >
+              >arrow_forward</span>
             </div>
           </NuxtLink>
 
@@ -81,7 +93,10 @@
             <div
               class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             >
-              <UIcon name="i-custom-linkedin" class="w-8 h-8" />
+              <UIcon
+                name="i-custom-linkedin"
+                class="w-8 h-8"
+              />
             </div>
             <div>
               <p class="text-xs text-on-surface-variant mb-1">LinkedIn</p>
@@ -96,8 +111,7 @@
             >
               <span
                 class="material-symbols-outlined text-[18px] transform group-hover:translate-x-0.5 transition-transform"
-                >arrow_forward</span
-              >
+              >arrow_forward</span>
             </div>
           </NuxtLink>
 
@@ -109,7 +123,10 @@
             <div
               class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             >
-              <UIcon name="i-custom-github" class="w-8 h-8" />
+              <UIcon
+                name="i-custom-github"
+                class="w-8 h-8"
+              />
             </div>
             <div>
               <p class="text-xs text-on-surface-variant mb-1">GitHub</p>
@@ -124,8 +141,7 @@
             >
               <span
                 class="material-symbols-outlined text-[18px] transform group-hover:translate-x-0.5 transition-transform"
-                >arrow_forward</span
-              >
+              >arrow_forward</span>
             </div>
           </NuxtLink>
 
@@ -137,7 +153,10 @@
             <div
               class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             >
-              <UIcon name="i-custom-instagram" class="w-8 h-8" />
+              <UIcon
+                name="i-custom-instagram"
+                class="w-8 h-8"
+              />
             </div>
             <div>
               <p class="text-xs text-on-surface-variant mb-1">Instagram</p>
@@ -152,8 +171,7 @@
             >
               <span
                 class="material-symbols-outlined text-[18px] transform group-hover:translate-x-0.5 transition-transform"
-                >arrow_forward</span
-              >
+              >arrow_forward</span>
             </div>
           </NuxtLink>
 
@@ -165,7 +183,10 @@
             <div
               class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             >
-              <UIcon name="i-custom-youtube" class="w-8 h-8" />
+              <UIcon
+                name="i-custom-youtube"
+                class="w-8 h-8"
+              />
             </div>
             <div>
               <p class="text-xs text-on-surface-variant mb-1">Youtube</p>
@@ -180,8 +201,7 @@
             >
               <span
                 class="material-symbols-outlined text-[18px] transform group-hover:translate-x-0.5 transition-transform"
-                >arrow_forward</span
-              >
+              >arrow_forward</span>
             </div>
           </NuxtLink>
         </div>
@@ -191,13 +211,14 @@
       <div class="surface_glass p-8 rounded-xl">
         <!-- Success state -->
         <Transition name="fade">
-          <div v-if="submitState === 'success'" class="text-center py-8">
+          <div
+            v-if="submitState === 'success'"
+            class="text-center py-8"
+          >
             <div
               class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"
             >
-              <span class="material-symbols-outlined text-primary text-3xl"
-                >check_circle</span
-              >
+              <span class="material-symbols-outlined text-primary text-3xl">check_circle</span>
             </div>
             <h3 class="text-on-surface font-semibold text-lg mb-2">
               Message Sent!
@@ -214,7 +235,11 @@
           </div>
 
           <!-- Form -->
-          <form v-else class="space-y-5" @submit.prevent="handleSubmit">
+          <form
+            v-else
+            class="space-y-5"
+            @submit.prevent="handleSubmit"
+          >
             <div>
               <label
                 class="block text-xs text-on-surface-variant mb-2 font-label-md"
@@ -227,8 +252,11 @@
                 placeholder="Write your name..."
                 class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface text-sm placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
                 :class="{ 'border-red-500/50': errors.name }"
-              />
-              <p v-if="errors.name" class="text-red-400 text-xs mt-1">
+              >
+              <p
+                v-if="errors.name"
+                class="text-red-400 text-xs mt-1"
+              >
                 {{ errors.name }}
               </p>
             </div>
@@ -245,8 +273,11 @@
                 placeholder="Write your email..."
                 class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface text-sm placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
                 :class="{ 'border-red-500/50': errors.email }"
-              />
-              <p v-if="errors.email" class="text-red-400 text-xs mt-1">
+              >
+              <p
+                v-if="errors.email"
+                class="text-red-400 text-xs mt-1"
+              >
                 {{ errors.email }}
               </p>
             </div>
@@ -262,7 +293,7 @@
                 type="text"
                 placeholder="Project collaboration, internship, just saying hi..."
                 class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface text-sm placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
-              />
+              >
             </div>
 
             <div>
@@ -278,7 +309,10 @@
                 class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface text-sm placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
                 :class="{ 'border-red-500/50': errors.message }"
               />
-              <p v-if="errors.message" class="text-red-400 text-xs mt-1">
+              <p
+                v-if="errors.message"
+                class="text-red-400 text-xs mt-1"
+              >
                 {{ errors.message }}
               </p>
             </div>
@@ -306,8 +340,7 @@
               <span
                 v-if="submitState !== 'loading'"
                 class="material-symbols-outlined text-[18px]"
-                >send</span
-              >
+              >send</span>
             </button>
           </form>
         </Transition>
@@ -317,78 +350,78 @@
 </template>
 
 <script setup>
-import { ref, reactive } from "vue";
+import { ref, reactive } from 'vue'
 
 const form = reactive({
-  name: "",
-  email: "",
-  subject: "",
-  message: "",
-});
+  name: '',
+  email: '',
+  subject: '',
+  message: ''
+})
 
 const errors = reactive({
-  name: "",
-  email: "",
-  message: "",
-});
+  name: '',
+  email: '',
+  message: ''
+})
 
 // 'idle' | 'loading' | 'success' | 'error'
-const submitState = ref("idle");
+const submitState = ref('idle')
 
 const validate = () => {
-  let valid = true;
-  errors.name = "";
-  errors.email = "";
-  errors.message = "";
+  let valid = true
+  errors.name = ''
+  errors.email = ''
+  errors.message = ''
 
   if (!form.name.trim()) {
-    errors.name = "Name is required";
-    valid = false;
+    errors.name = 'Name is required'
+    valid = false
   }
   if (!form.email.trim()) {
-    errors.email = "Email is required";
-    valid = false;
+    errors.email = 'Email is required'
+    valid = false
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = "Please enter a valid email";
-    valid = false;
+    errors.email = 'Please enter a valid email'
+    valid = false
   }
   if (!form.message.trim()) {
-    errors.message = "Message is required";
-    valid = false;
+    errors.message = 'Message is required'
+    valid = false
   } else if (form.message.trim().length < 10) {
-    errors.message = "Message is too short";
-    valid = false;
+    errors.message = 'Message is too short'
+    valid = false
   }
 
-  return valid;
-};
+  return valid
+}
 
 const handleSubmit = async () => {
-  if (!validate()) return;
+  if (!validate()) return
 
-  submitState.value = "loading";
+  submitState.value = 'loading'
 
   try {
-    await $fetch("/api/contact", {
-      method: "POST",
+    await $fetch('/api/contact', {
+      method: 'POST',
       body: {
         name: form.name,
         email: form.email,
         subject: form.subject,
-        message: form.message,
-      },
-    });
-    submitState.value = "success";
+        message: form.message
+      }
+    })
+    submitState.value = 'success'
   } catch {
-    submitState.value = "error";
+    submitState.value = 'error'
   }
-};
+}
 
 const resetForm = () => {
-  form.name = "";
-  form.email = "";
-  form.subject = "";
-  form.message = "";
-  submitState.value = "idle";
-};
+  form.name = ''
+  form.email = ''
+  form.subject = ''
+  form.message = ''
+  submitState.value = 'idle'
+}
 </script>

@@ -1,12 +1,14 @@
 <template>
-  <section class="w-full pt-20 pb-stack-lg" id="projects" ref="sectionRef">
+  <section
+    id="projects"
+    ref="sectionRef"
+    class="w-full pt-20 pb-stack-lg"
+  >
     <!-- Header -->
     <header class="mb-stack-lg max-w-2xl">
       <div class="flex items-center gap-4 mb-4">
         <div class="h-[2px] w-12 bg-primary" />
-        <span class="text-primary font-label-md tracking-widest uppercase"
-          >Portfolio</span
-        >
+        <span class="text-primary font-label-md tracking-widest uppercase">Portfolio</span>
       </div>
       <h1
         class="font-display-lg text-display-lg-mobile md:text-display-lg mb-stack-sm text-on-surface"
@@ -29,7 +31,10 @@
         <div
           class="aspect-[16/10] md:aspect-[21/9] w-full relative bg-surface-container-highest flex items-center justify-center overflow-hidden"
         >
-          <Transition name="featured-slide" mode="out-in">
+          <Transition
+            name="featured-slide"
+            mode="out-in"
+          >
             <div
               :key="activeFeatured"
               class="absolute inset-0 flex items-center justify-center"
@@ -68,17 +73,13 @@
             class="absolute hidden bg-black md:flex hover:cursor-pointer hover:scale-105 left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full surface_glass items-center justify-center hover:bg-primary/20 transition-all opacity-0 group-hover:opacity-100"
             @click="prevFeatured"
           >
-            <span class="material-symbols-outlined text-primary"
-              >chevron_left</span
-            >
+            <span class="material-symbols-outlined text-primary">chevron_left</span>
           </button>
           <button
             class="absolute hidden bg-black md:flex hover:cursor-pointer hover:scale-105 right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full surface_glass items-center justify-center hover:bg-primary/20 transition-all opacity-0 group-hover:opacity-100"
             @click="nextFeatured"
           >
-            <span class="material-symbols-outlined text-primary"
-              >chevron_right</span
-            >
+            <span class="material-symbols-outlined text-primary">chevron_right</span>
           </button>
         </div>
 
@@ -91,7 +92,10 @@
             class="flex flex-col md:flex-row md:items-end md:justify-between md:p-8 w-full gap-6 md:gap-4 md:pointer-events-auto"
           >
             <div class="flex-1 max-w-xl">
-              <Transition name="featured-text" mode="out-in">
+              <Transition
+                name="featured-text"
+                mode="out-in"
+              >
                 <div :key="activeFeatured">
                   <!-- Ditambahkan [text-shadow] tipis agar label teks kecil tetap terbaca -->
                   <p
@@ -164,7 +168,10 @@
       <div
         class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4 w-full"
       >
-        <Transition name="title-fade" mode="out-in">
+        <Transition
+          name="title-fade"
+          mode="out-in"
+        >
           <h2
             :key="sectionTitle"
             class="font-headline-md text-headline-md text-on-surface whitespace-nowrap flex-shrink-0"
@@ -183,7 +190,7 @@
               'px-3 py-1 text-xs font-medium rounded-full flex items-center gap-1.5 transition-all duration-300 ease-out border cursor-pointer select-none flex-shrink-0 whitespace-nowrap',
               activeFilter === tag.label
                 ? 'bg-primary text-black border-primary shadow-[0_0_12px_rgba(208,188,255,0.3)] font-semibold -translate-y-0.5'
-                : 'bg-surface-container-low text-on-surface-variant border-outline/20 hover:bg-primary/15 hover:text-primary hover:border-primary/40 hover:-translate-y-0.5',
+                : 'bg-surface-container-low text-on-surface-variant border-outline/20 hover:bg-primary/15 hover:text-primary hover:border-primary/40 hover:-translate-y-0.5'
             ]"
             @click="setFilter(tag.label)"
           >
@@ -197,8 +204,11 @@
           </button>
         </div>
       </div>
-      <!--Test-->
-      <div class="space-y-8" ref="gridRef">
+      <!-- Test -->
+      <div
+        ref="gridRef"
+        class="space-y-8"
+      >
         <div
           v-for="(row, rowIndex) in displayedRows"
           :key="`row-${rowIndex}-${activeFilter}`"
@@ -225,7 +235,10 @@
                 <div
                   class="aspect-video w-full overflow-hidden bg-surface-container-highest relative group/card"
                 >
-                  <Transition name="photo-slide" mode="out-in">
+                  <Transition
+                    name="photo-slide"
+                    mode="out-in"
+                  >
                     <NuxtImg
                       :key="project.activePhoto ?? 0"
                       :src="project.photos[project.activePhoto ?? 0]"
@@ -258,8 +271,7 @@
                     >
                       <span
                         class="material-symbols-outlined text-white text-[14px]"
-                        >chevron_left</span
-                      >
+                      >chevron_left</span>
                     </button>
                     <button
                       class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover/card:opacity-100 hover:bg-black/60 z-10 hover:scale-120 hover:cursor-pointer transition-all duration-300"
@@ -267,8 +279,7 @@
                     >
                       <span
                         class="material-symbols-outlined text-white text-[14px]"
-                        >chevron_right</span
-                      >
+                      >chevron_right</span>
                     </button>
                   </div>
                 </div>
@@ -345,8 +356,8 @@
         >
           <!-- Tombol 1: Start a Conversation (Premium Shimmer & Glow Effect) -->
           <button
-            @click="emit('navigate', 'contact')"
             class="relative w-full sm:w-auto bg-primary text-on-primary font-bold py-4 px-10 rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(139,92,246,0.2)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 active:scale-95 cursor-pointer group/btn"
+            @click="emit('navigate', 'contact')"
           >
             <!-- Efek Kilatan Cahaya Premium -->
             <div
@@ -379,8 +390,7 @@
                 View Resume
                 <span
                   class="material-symbols-outlined text-sm transition-transform duration-300 group-hover/resume:translate-x-0.5"
-                  >open_in_new</span
-                >
+                >open_in_new</span>
               </span>
             </NuxtLink>
           </div>
@@ -389,754 +399,756 @@
     </section>
   </section>
 </template>
+
 <script setup>
-import { ref, computed, reactive, nextTick, onMounted, onUnmounted } from "vue";
-import { useRowReveal } from "~/composables/useRowReveal";
-const emit = defineEmits(["navigate"]);
+import { ref, computed, reactive, nextTick, onMounted, onUnmounted } from 'vue'
+import { useRowReveal } from '~/composables/useRowReveal'
+
+const emit = defineEmits(['navigate'])
 
 // ── FEATURED ────────────────────────────────────────────────
-const activeFeatured = ref(0);
+const activeFeatured = ref(0)
 
 const featuredProjects = [
   {
-    title: "NusaGraph",
+    title: 'NusaGraph',
     description:
-      "A semantic web search platform that enables integrated knowledge discovery through direct client-to-triple-store communication, leveraging ontology-based data modeling and SPARQL-powered semantic querying.",
-    icon: "person_search",
-    photos: "/images/projects/nusagraph/nusa1.webp",
+      'A semantic web search platform that enables integrated knowledge discovery through direct client-to-triple-store communication, leveraging ontology-based data modeling and SPARQL-powered semantic querying.',
+    icon: 'person_search',
+    photos: '/images/projects/nusagraph/nusa1.webp',
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Kurtz17/NusaGraph",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Kurtz17/NusaGraph'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://nusagraph.vercel.app",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://nusagraph.vercel.app'
+      }
+    ]
   },
   {
-    title: "NatSense AR",
+    title: 'NatSense AR',
     description:
-      "An augmented reality mobile application built with Unity and AR Foundation, simulating natural disaster scenarios such as flood, forest fire, and storm through interactive diorama scenes with real-time mode toggling, particle effects, and animated environments.",
-    icon: "view_in_ar",
-    photos: "/images/projects/natsense/nat1.webp",
+      'An augmented reality mobile application built with Unity and AR Foundation, simulating natural disaster scenarios such as flood, forest fire, and storm through interactive diorama scenes with real-time mode toggling, particle effects, and animated environments.',
+    icon: 'view_in_ar',
+    photos: '/images/projects/natsense/nat1.webp',
     links: [
       {
-        label: "Drive",
-        icon: "drive",
-        url: "https://drive.google.com/drive/folders/1L805bJFY12Gp8MxTbwu5Lq_ZiGCWpU0T?usp=sharing",
-      },
-    ],
+        label: 'Drive',
+        icon: 'drive',
+        url: 'https://drive.google.com/drive/folders/1L805bJFY12Gp8MxTbwu5Lq_ZiGCWpU0T?usp=sharing'
+      }
+    ]
   },
   {
-    title: "Way2Home",
+    title: 'Way2Home',
     description:
-      "A full-stack construction project management platform built with Laravel Blade, enabling foreman-level monitoring, task assignment, and real-time reporting. Features a responsive dashboard with role-based access and a sticky flexbox layout system.",
-    icon: "home_work",
-    photos: "/images/projects/way2home/way1.webp",
+      'A full-stack construction project management platform built with Laravel Blade, enabling foreman-level monitoring, task assignment, and real-time reporting. Features a responsive dashboard with role-based access and a sticky flexbox layout system.',
+    icon: 'home_work',
+    photos: '/images/projects/way2home/way1.webp',
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/yumairai/Way2Home_KuliPremium_PPL7",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/yumairai/Way2Home_KuliPremium_PPL7'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://way2home.edhyrg.my.id/",
-      },
-    ],
-  },
-];
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://way2home.edhyrg.my.id/'
+      }
+    ]
+  }
+]
 
 const nextFeatured = () => {
-  activeFeatured.value = (activeFeatured.value + 1) % featuredProjects.length;
-};
+  activeFeatured.value = (activeFeatured.value + 1) % featuredProjects.length
+}
 const prevFeatured = () => {
-  activeFeatured.value =
-    (activeFeatured.value - 1 + featuredProjects.length) %
-    featuredProjects.length;
-};
+  activeFeatured.value
+    = (activeFeatured.value - 1 + featuredProjects.length)
+      % featuredProjects.length
+}
 
-let autoplayInterval = null;
+let autoplayInterval = null
 onMounted(() => {
-  autoplayInterval = setInterval(nextFeatured, 5000);
-});
-onUnmounted(() => clearInterval(autoplayInterval));
-const pauseAutoplay = () => clearInterval(autoplayInterval);
+  autoplayInterval = setInterval(nextFeatured, 5000)
+})
+onUnmounted(() => clearInterval(autoplayInterval))
+const pauseAutoplay = () => clearInterval(autoplayInterval)
 const resumeAutoplay = () => {
-  autoplayInterval = setInterval(nextFeatured, 5000);
-};
+  autoplayInterval = setInterval(nextFeatured, 5000)
+}
 
 // ── PROJECTS GRID ───────────────────────────────────────────
 const projects = reactive([
   {
-    title: "SPDS - Sistem Pendeteksi Slot Parkir",
+    title: 'SPDS - Sistem Pendeteksi Slot Parkir',
     description:
-      "A web-based parking slot detection system built with Streamlit and a CNN model trained on the PKLot dataset.",
-    tech: ["Python", "TensorFlow", "OpenCV", "Streamlit", "Pillow"],
-    icon: "local_parking",
-    year: "2024",
+      'A web-based parking slot detection system built with Streamlit and a CNN model trained on the PKLot dataset.',
+    tech: ['Python', 'TensorFlow', 'OpenCV', 'Streamlit', 'Pillow'],
+    icon: 'local_parking',
+    year: '2024',
     photos: [
-      "/images/projects/spds/spds1.webp",
-      "/images/projects/spds/spds2.webp",
-      "/images/projects/spds/spds3.webp",
+      '/images/projects/spds/spds1.webp',
+      '/images/projects/spds/spds2.webp',
+      '/images/projects/spds/spds3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/KangDap/smart-parking-detection-system",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/KangDap/smart-parking-detection-system'
+      }
+    ]
   },
   {
-    title: "3D Earth Climate Visualization",
+    title: '3D Earth Climate Visualization',
     description:
-      "An interactive web application visualizing the real-time orbital system of Earth, Moon, and Sun using Three.js for 3D rendering and Chart.js for dynamic data charts. Aligned with SDG 7 and SDG 13.",
-    tech: ["Three.js", "WebGL", "Chart.js", "HTML", "CSS", "JavaScript"],
-    icon: "public",
-    year: "2024",
+      'An interactive web application visualizing the real-time orbital system of Earth, Moon, and Sun using Three.js for 3D rendering and Chart.js for dynamic data charts. Aligned with SDG 7 and SDG 13.',
+    tech: ['Three.js', 'WebGL', 'Chart.js', 'HTML', 'CSS', 'JavaScript'],
+    icon: 'public',
+    year: '2024',
     photos: [
-      "/images/projects/3d_earth/3d1.webp",
-      "/images/projects/3d_earth/3d2.webp",
-      "/images/projects/3d_earth/3d3.webp",
+      '/images/projects/3d_earth/3d1.webp',
+      '/images/projects/3d_earth/3d2.webp',
+      '/images/projects/3d_earth/3d3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/3d-earth-climate",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/3d-earth-climate'
+      }
+    ]
   },
   {
-    title: "Robot Angklung",
+    title: 'Robot Angklung',
     description:
-      "An intelligent robotic angklung control system that utilizes computer vision and hand gesture recognition to detect finger counts in real time and automatically play eight different angklung notes through Arduino-controlled solenoid actuators.",
+      'An intelligent robotic angklung control system that utilizes computer vision and hand gesture recognition to detect finger counts in real time and automatically play eight different angklung notes through Arduino-controlled solenoid actuators.',
     tech: [
-      "Python",
-      "OpenCV",
-      "MediaPipe",
-      "PySerial",
-      "Arduino",
-      "Computer Vision",
+      'Python',
+      'OpenCV',
+      'MediaPipe',
+      'PySerial',
+      'Arduino',
+      'Computer Vision'
     ],
-    icon: "smart_toy",
-    year: "2024",
+    icon: 'smart_toy',
+    year: '2024',
     photos: [
-      "/images/projects/robot/angklung1.webp",
-      "/images/projects/robot/angklung2.webp",
+      '/images/projects/robot/angklung1.webp',
+      '/images/projects/robot/angklung2.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/luthfiarsd/robot-angklung-hand-detection",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/luthfiarsd/robot-angklung-hand-detection'
+      }
+    ]
   },
   {
-    title: "Pokedex - Pokemon Web App",
+    title: 'Pokedex - Pokemon Web App',
     description:
-      "A responsive Pokémon data explorer that fetches live data from PokeAPI with server-side rendering, featuring search, type filtering, an interactive evolution chain, and bilingual (EN/ID) support.",
-    tech: ["React", "Next.js", "TypeScript", "Material UI", "PokeAPI"],
-    icon: "logos:nextjs-icon",
-    year: "2026",
+      'A responsive Pokémon data explorer that fetches live data from PokeAPI with server-side rendering, featuring search, type filtering, an interactive evolution chain, and bilingual (EN/ID) support.',
+    tech: ['React', 'Next.js', 'TypeScript', 'Material UI', 'PokeAPI'],
+    icon: 'logos:nextjs-icon',
+    year: '2026',
     photos: [
-      "/images/projects/pokedex/pokedex1.webp",
-      "/images/projects/pokedex/pokedex2.webp",
-      "/images/projects/pokedex/pokedex3.webp",
-      "/images/projects/pokedex/pokedex4.webp",
+      '/images/projects/pokedex/pokedex1.webp',
+      '/images/projects/pokedex/pokedex2.webp',
+      '/images/projects/pokedex/pokedex3.webp',
+      '/images/projects/pokedex/pokedex4.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/pokedex",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/pokedex'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://robby-pokedex.vercel.app/",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://robby-pokedex.vercel.app/'
+      }
+    ]
   },
   {
-    title: "DecisionHub",
+    title: 'DecisionHub',
     description:
-      "A web-based Decision Support System (DSS) that enables users to perform interactive multi-criteria decision-making analyses using SAW, Weighted Product, TOPSIS, and AHP methodologies within a unified platform.",
+      'A web-based Decision Support System (DSS) that enables users to perform interactive multi-criteria decision-making analyses using SAW, Weighted Product, TOPSIS, and AHP methodologies within a unified platform.',
     tech: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "SAW",
-      "Weighted Product",
-      "TOPSIS",
-      "AHP",
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'SAW',
+      'Weighted Product',
+      'TOPSIS',
+      'AHP'
     ],
-    icon: "hub",
-    year: "2024",
+    icon: 'hub',
+    year: '2024',
     photos: [
-      "/images/projects/decisionhub/decision1.webp",
-      "/images/projects/decisionhub/decision2.webp",
+      '/images/projects/decisionhub/decision1.webp',
+      '/images/projects/decisionhub/decision2.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/decision-hub",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/decision-hub'
+      }
+    ]
   },
   {
-    title: "COREN",
+    title: 'COREN',
     description:
-      "A customer segmentation and analytics platform that leverages RFM analysis and K-Means clustering to transform transactional data into actionable customer insights through an interactive web-based dashboard.",
+      'A customer segmentation and analytics platform that leverages RFM analysis and K-Means clustering to transform transactional data into actionable customer insights through an interactive web-based dashboard.',
     tech: [
-      "Flask",
-      "Flask-CORS",
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "K-Means Clustering",
+      'Flask',
+      'Flask-CORS',
+      'Python',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'K-Means Clustering'
     ],
-    icon: "analytics",
-    year: "2025",
+    icon: 'analytics',
+    year: '2025',
     photos: [
-      "/images/projects/coren/coren1.webp",
-      "/images/projects/coren/coren2.webp",
-      "/images/projects/coren/coren3.webp",
+      '/images/projects/coren/coren1.webp',
+      '/images/projects/coren/coren2.webp',
+      '/images/projects/coren/coren3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/KangDap/coren",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/KangDap/coren'
+      }
+    ]
   },
   {
-    title: "Rodaza Mining",
+    title: 'Rodaza Mining',
     description:
-      "A web-based data mining application designed to support data preprocessing, normalization, clustering analysis, and exploratory data analytics using multiple unsupervised machine learning algorithms.",
+      'A web-based data mining application designed to support data preprocessing, normalization, clustering analysis, and exploratory data analytics using multiple unsupervised machine learning algorithms.',
     tech: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Python",
-      "K-Means",
-      "Hierarchical Clustering",
-      "DBSCAN",
-      "Data Mining",
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Python',
+      'K-Means',
+      'Hierarchical Clustering',
+      'DBSCAN',
+      'Data Mining'
     ],
-    icon: "data_exploration",
-    year: "2025",
+    icon: 'data_exploration',
+    year: '2025',
     photos: [
-      "/images/projects/mining/mining1.webp",
-      "/images/projects/mining/mining2.webp",
-      "/images/projects/mining/mining3.webp",
+      '/images/projects/mining/mining1.webp',
+      '/images/projects/mining/mining2.webp',
+      '/images/projects/mining/mining3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/rodaza-mining",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/rodaza-mining'
+      }
+    ]
   },
   {
-    title: "Forecasting Potensi Energi Terbarukan",
+    title: 'Forecasting Potensi Energi Terbarukan',
     description:
-      "A data mining project that classifies and clusters Indonesian regions based on renewable energy potential by analyzing multidimensional datasets containing weather conditions, energy consumption, and renewable resource availability.",
+      'A data mining project that classifies and clusters Indonesian regions based on renewable energy potential by analyzing multidimensional datasets containing weather conditions, energy consumption, and renewable resource availability.',
     tech: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "K-Means Clustering",
-      "Data Mining",
-      "Data Analysis",
+      'Python',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'K-Means Clustering',
+      'Data Mining',
+      'Data Analysis'
     ],
-    icon: "bolt",
-    year: "2025",
+    icon: 'bolt',
+    year: '2025',
     photos: [
-      "/images/projects/forecasting/datmin1.webp",
-      "/images/projects/forecasting/datmin2.webp",
+      '/images/projects/forecasting/datmin1.webp',
+      '/images/projects/forecasting/datmin2.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "Paper",
-        icon: "paper",
-        url: "https://drive.google.com/file/d/1jvBoJw76G7GXtgETLWrSsErWMjB30DKC/view",
+        label: 'Paper',
+        icon: 'paper',
+        url: 'https://drive.google.com/file/d/1jvBoJw76G7GXtgETLWrSsErWMjB30DKC/view'
       },
       {
-        label: "Colab",
-        icon: "colab",
-        url: "https://colab.research.google.com/drive/1N2vOlIKf4BoFMe6tE8fJgqq9qT3cfrc1",
-      },
-    ],
+        label: 'Colab',
+        icon: 'colab',
+        url: 'https://colab.research.google.com/drive/1N2vOlIKf4BoFMe6tE8fJgqq9qT3cfrc1'
+      }
+    ]
   },
   {
-    title: "Data Warehouse for Retail Marketing Analytics",
+    title: 'Data Warehouse for Retail Marketing Analytics',
     description:
-      "A comprehensive data warehouse solution developed using a star schema architecture, ETL pipelines, OLAP analysis, and historical data management to support business intelligence and strategic decision-making processes.",
+      'A comprehensive data warehouse solution developed using a star schema architecture, ETL pipelines, OLAP analysis, and historical data management to support business intelligence and strategic decision-making processes.',
     tech: [
-      "PostgreSQL",
-      "MySQL",
-      "Python",
-      "SQL",
-      "ETL",
-      "OLAP",
-      "Data Warehouse",
-      "Star Schema",
+      'PostgreSQL',
+      'MySQL',
+      'Python',
+      'SQL',
+      'ETL',
+      'OLAP',
+      'Data Warehouse',
+      'Star Schema'
     ],
-    icon: "warehouse",
-    year: "2025",
+    icon: 'warehouse',
+    year: '2025',
     photos: [
-      "/images/projects/warehouse/datware1.webp",
-      "/images/projects/warehouse/datware2.webp",
-      "/images/projects/warehouse/datware3.webp",
+      '/images/projects/warehouse/datware1.webp',
+      '/images/projects/warehouse/datware2.webp',
+      '/images/projects/warehouse/datware3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/xyz-company-warehouse",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/xyz-company-warehouse'
       },
       {
-        label: "Paper",
-        icon: "paper",
-        url: "https://drive.google.com/file/d/16aLYe7C6EoLY0EjcR3103fp_49IB9OO6/view?usp=sharing",
-      },
-    ],
+        label: 'Paper',
+        icon: 'paper',
+        url: 'https://drive.google.com/file/d/16aLYe7C6EoLY0EjcR3103fp_49IB9OO6/view?usp=sharing'
+      }
+    ]
   },
   {
-    title: "HOG + SVM Human Detection",
+    title: 'HOG + SVM Human Detection',
     description:
-      "A human detection system based on classical computer vision techniques that combines Histogram of Oriented Gradients (HOG), Support Vector Machines (SVM), and Hard Negative Mining to improve pedestrian detection performance.",
+      'A human detection system based on classical computer vision techniques that combines Histogram of Oriented Gradients (HOG), Support Vector Machines (SVM), and Hard Negative Mining to improve pedestrian detection performance.',
     tech: [
-      "Python",
-      "OpenCV",
-      "Scikit-image",
-      "Scikit-learn",
-      "Matplotlib",
-      "Joblib",
-      "Streamlit",
-      "HOG",
-      "SVM",
+      'Python',
+      'OpenCV',
+      'Scikit-image',
+      'Scikit-learn',
+      'Matplotlib',
+      'Joblib',
+      'Streamlit',
+      'HOG',
+      'SVM'
     ],
-    icon: "person_search",
-    year: "2024",
+    icon: 'person_search',
+    year: '2024',
     photos: [
-      "/images/projects/hog/hog1.webp",
-      "/images/projects/hog/hog2.webp",
-      "/images/projects/hog/hog3.webp",
+      '/images/projects/hog/hog1.webp',
+      '/images/projects/hog/hog2.webp',
+      '/images/projects/hog/hog3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/human-detection-with-hog-svm",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/human-detection-with-hog-svm'
+      }
+    ]
   },
   {
-    title: "NatSense AR",
+    title: 'NatSense AR',
     description:
-      "An augmented reality mobile educational simulation application featuring interactive disaster preparedness scenarios and assessment quizzes to enhance users’ awareness and understanding of disaster response procedures.",
-    tech: ["Unity", "C#", "AR Foundation", "Blender"],
-    icon: "view_in_ar",
-    year: "2026",
+      'An augmented reality mobile educational simulation application featuring interactive disaster preparedness scenarios and assessment quizzes to enhance users’ awareness and understanding of disaster response procedures.',
+    tech: ['Unity', 'C#', 'AR Foundation', 'Blender'],
+    icon: 'view_in_ar',
+    year: '2026',
     photos: [
-      "/images/projects/natsense/nat1.webp",
-      "/images/projects/natsense/nat2.webp",
-      "/images/projects/natsense/nat3.webp",
+      '/images/projects/natsense/nat1.webp',
+      '/images/projects/natsense/nat2.webp',
+      '/images/projects/natsense/nat3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "Drive",
-        icon: "drive",
-        url: "https://drive.google.com/drive/folders/1L805bJFY12Gp8MxTbwu5Lq_ZiGCWpU0T?usp=sharing",
-      },
-    ],
+        label: 'Drive',
+        icon: 'drive',
+        url: 'https://drive.google.com/drive/folders/1L805bJFY12Gp8MxTbwu5Lq_ZiGCWpU0T?usp=sharing'
+      }
+    ]
   },
   {
-    title: "Way2Home",
+    title: 'Way2Home',
     description:
-      "A digital construction platform that streamlines home building, renovation, and construction material procurement services across West Java through an integrated and user-friendly web ecosystem.",
+      'A digital construction platform that streamlines home building, renovation, and construction material procurement services across West Java through an integrated and user-friendly web ecosystem.',
     tech: [
-      "Laravel",
-      "PHP",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "PostgreSQL",
-      "Midtrans",
+      'Laravel',
+      'PHP',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'PostgreSQL',
+      'Midtrans'
     ],
-    icon: "home_work",
-    year: "2024",
+    icon: 'home_work',
+    year: '2024',
     photos: [
-      "/images/projects/way2home/way1.webp",
-      "/images/projects/way2home/way2.webp",
-      "/images/projects/way2home/way3.webp",
+      '/images/projects/way2home/way1.webp',
+      '/images/projects/way2home/way2.webp',
+      '/images/projects/way2home/way3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/yumairai/Way2Home_KuliPremium_PPL7",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/yumairai/Way2Home_KuliPremium_PPL7'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://way2home.edhyrg.my.id/",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://way2home.edhyrg.my.id/'
+      }
+    ]
   },
   {
-    title: "NusaGraph",
+    title: 'NusaGraph',
     description:
-      "A semantic web search platform that enables integrated knowledge discovery through direct client-to-triple-store communication, leveraging ontology-based data modeling and SPARQL-powered semantic querying.",
+      'A semantic web search platform that enables integrated knowledge discovery through direct client-to-triple-store communication, leveraging ontology-based data modeling and SPARQL-powered semantic querying.',
     tech: [
-      "Next.js",
-      "React",
-      "Tailwind CSS",
-      "Apache Jena Fuseki",
-      "SPARQL",
-      "Ontology",
-      "GeoNames",
-      "Leaflet.js",
+      'Next.js',
+      'React',
+      'Tailwind CSS',
+      'Apache Jena Fuseki',
+      'SPARQL',
+      'Ontology',
+      'GeoNames',
+      'Leaflet.js'
     ],
-    icon: "hub",
-    year: "2026",
+    icon: 'hub',
+    year: '2026',
     photos: [
-      "/images/projects/nusagraph/nusa1.webp",
-      "/images/projects/nusagraph/nusa2.webp",
-      "/images/projects/nusagraph/nusa3.webp",
+      '/images/projects/nusagraph/nusa1.webp',
+      '/images/projects/nusagraph/nusa2.webp',
+      '/images/projects/nusagraph/nusa3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Kurtz17/NusaGraph",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Kurtz17/NusaGraph'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://nusagraph.vercel.app/",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://nusagraph.vercel.app/'
+      }
+    ]
   },
   {
-    title: "UAV Waste Mapping",
+    title: 'UAV Waste Mapping',
     description:
-      "An intelligent waste density mapping system that analyzes UAV imagery using visual feature extraction and ANFIS-based classification models to identify environmental conditions as safe, moderate, or critical through interactive heatmap visualization.",
+      'An intelligent waste density mapping system that analyzes UAV imagery using visual feature extraction and ANFIS-based classification models to identify environmental conditions as safe, moderate, or critical through interactive heatmap visualization.',
     tech: [
-      "Python",
-      "OpenCV",
-      "PyTorch",
-      "ANFIS",
-      "Streamlit",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "Matplotlib",
-      "Seaborn",
-      "GLCM",
-      "Computer Vision",
+      'Python',
+      'OpenCV',
+      'PyTorch',
+      'ANFIS',
+      'Streamlit',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'Matplotlib',
+      'Seaborn',
+      'GLCM',
+      'Computer Vision'
     ],
-    icon: "flight",
-    year: "2025",
+    icon: 'flight',
+    year: '2025',
     photos: [
-      "/images/projects/uav/uav1.webp",
-      "/images/projects/uav/uav2.webp",
-      "/images/projects/uav/uav3.webp",
+      '/images/projects/uav/uav1.webp',
+      '/images/projects/uav/uav2.webp',
+      '/images/projects/uav/uav3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/dzikribassyril/UAV-Waste-Severity-Mapping",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/dzikribassyril/UAV-Waste-Severity-Mapping'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://uav-waste-severity-mapping.streamlit.app/",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://uav-waste-severity-mapping.streamlit.app/'
+      }
+    ]
   },
   {
-    title: "Spotify Clone",
+    title: 'Spotify Clone',
     description:
-      "A modern music streaming web application inspired by Spotify, featuring a responsive user interface and interactive user experience built with contemporary frontend technologies.",
-    tech: ["Next.js", "React", "Vite", "Tailwind CSS", "JavaScript"],
-    icon: "music_note",
-    year: "2025",
+      'A modern music streaming web application inspired by Spotify, featuring a responsive user interface and interactive user experience built with contemporary frontend technologies.',
+    tech: ['Next.js', 'React', 'Vite', 'Tailwind CSS', 'JavaScript'],
+    icon: 'music_note',
+    year: '2025',
     photos: [
-      "/images/projects/spotify/spoti1.webp",
-      "/images/projects/spotify/spoti2.webp",
-      "/images/projects/spotify/spoti3.webp",
+      '/images/projects/spotify/spoti1.webp',
+      '/images/projects/spotify/spoti2.webp',
+      '/images/projects/spotify/spoti3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/spotify-clone",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/spotify-clone'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://spotify-clone.vercel.app/",
-      },
-    ],
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://spotify-clone.vercel.app/'
+      }
+    ]
   },
   {
-    title: "Perampok Market",
+    title: 'Perampok Market',
     description:
-      "A financial education platform focused on cryptocurrency investment literacy, offering premium learning content, subscription-based services, and secure payment processing through an integrated web application.",
+      'A financial education platform focused on cryptocurrency investment literacy, offering premium learning content, subscription-based services, and secure payment processing through an integrated web application.',
     tech: [
-      "Node.js",
-      "Express.js",
-      "EJS",
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Midtrans",
+      'Node.js',
+      'Express.js',
+      'EJS',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Midtrans'
     ],
-    icon: "storefront",
-    year: "2025",
+    icon: 'storefront',
+    year: '2025',
     photos: [
-      "/images/projects/perampok/rampok1.webp",
-      "/images/projects/perampok/rampok2.webp",
-      "/images/projects/perampok/rampok3.webp",
+      '/images/projects/perampok/rampok1.webp',
+      '/images/projects/perampok/rampok2.webp',
+      '/images/projects/perampok/rampok3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/perampok-market",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/perampok-market'
+      }
+    ]
   },
   {
-    title: "Simple FPS Game",
+    title: 'Simple FPS Game',
     description:
-      "A first-person shooter desktop game developed with Unity where players complete objective-based missions by accurately targeting and destroying in-game objects within a simulated environment.",
-    tech: ["Unity", "C#", "Game Development", "Blender"],
-    icon: "sports_esports",
-    year: "2024",
+      'A first-person shooter desktop game developed with Unity where players complete objective-based missions by accurately targeting and destroying in-game objects within a simulated environment.',
+    tech: ['Unity', 'C#', 'Game Development', 'Blender'],
+    icon: 'sports_esports',
+    year: '2024',
     photos: [
-      "/images/projects/fps/fps1.webp",
-      "/images/projects/fps/fps2.webp",
+      '/images/projects/fps/fps1.webp',
+      '/images/projects/fps/fps2.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/robaz-shooting-game",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/robaz-shooting-game'
       },
       {
-        label: "Drive",
-        icon: "drive",
-        url: "https://drive.google.com/drive/folders/1r5iz9VERJGO69FE03dBqWW1QCcUBjk1b?usp=sharing",
-      },
-    ],
+        label: 'Drive',
+        icon: 'drive',
+        url: 'https://drive.google.com/drive/folders/1r5iz9VERJGO69FE03dBqWW1QCcUBjk1b?usp=sharing'
+      }
+    ]
   },
   {
-    title: "Rodaza Coffee",
+    title: 'Rodaza Coffee',
     description:
-      "A web-based coffee ordering and management system that enables customers to place orders online while providing administrators with operational dashboards and integrated payment processing.",
+      'A web-based coffee ordering and management system that enables customers to place orders online while providing administrators with operational dashboards and integrated payment processing.',
     tech: [
-      "CodeIgniter 4",
-      "PHP",
-      "MySQL",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Midtrans",
+      'CodeIgniter 4',
+      'PHP',
+      'MySQL',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Midtrans'
     ],
-    icon: "coffee",
-    year: "2024",
+    icon: 'coffee',
+    year: '2024',
     photos: [
-      "/images/projects/coffee/cafe1.webp",
-      "/images/projects/coffee/cafe2.webp",
-      "/images/projects/coffee/cafe3.webp",
+      '/images/projects/coffee/cafe1.webp',
+      '/images/projects/coffee/cafe2.webp',
+      '/images/projects/coffee/cafe3.webp'
     ],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/KangDap/rodaza-coffee",
-      },
-    ],
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/KangDap/rodaza-coffee'
+      }
+    ]
   },
   {
-    title: "Portfolio Website",
+    title: 'Portfolio Website',
     description:
-      "A personal portfolio platform showcasing projects, technical skills, and professional experiences through an interactive user interface enhanced with immersive 3D cosmic visualizations.",
-    tech: ["Nuxt", "Vue.js", "Three.js", "Tailwind CSS", "JavaScript"],
-    icon: "web",
-    year: "2025",
-    photos: ["/images/projects/porto/porto1.webp"],
+      'A personal portfolio platform showcasing projects, technical skills, and professional experiences through an interactive user interface enhanced with immersive 3D cosmic visualizations.',
+    tech: ['Nuxt', 'Vue.js', 'Three.js', 'Tailwind CSS', 'JavaScript'],
+    icon: 'web',
+    year: '2025',
+    photos: ['/images/projects/porto/porto1.webp'],
     activePhoto: 0,
     links: [
       {
-        label: "GitHub",
-        icon: "github",
-        url: "https://github.com/Robaz04/robuy-portofolio",
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/robuy-portofolio'
       },
       {
-        label: "Live",
-        icon: "deploy",
-        url: "https://robbyazwan.vercel.app/",
-      },
-    ],
-  },
-]);
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://robbyazwan.vercel.app/'
+      }
+    ]
+  }
+])
 
 const nextPhoto = (project) => {
-  project.activePhoto = (project.activePhoto + 1) % project.photos.length;
-};
+  project.activePhoto = (project.activePhoto + 1) % project.photos.length
+}
 const prevPhoto = (project) => {
-  project.activePhoto =
-    (project.activePhoto - 1 + project.photos.length) % project.photos.length;
-};
+  project.activePhoto
+    = (project.activePhoto - 1 + project.photos.length) % project.photos.length
+}
 
 // ── FILTERS ─────────────────────────────────────────────────
 const filterTags = [
-  { label: "Web Dev", icon: "web" },
-  { label: "Machine Learning", icon: "psychology" },
-  { label: "Data", icon: "analytics" },
-  { label: "Computer Vision", icon: "visibility" },
-  { label: "AR / Unity", icon: "view_in_ar" },
-  { label: "Python", icon: "code" },
-];
+  { label: 'Web Dev', icon: 'web' },
+  { label: 'Machine Learning', icon: 'psychology' },
+  { label: 'Data', icon: 'analytics' },
+  { label: 'Computer Vision', icon: 'visibility' },
+  { label: 'AR / Unity', icon: 'view_in_ar' },
+  { label: 'Python', icon: 'code' }
+]
 
 const filterMap = {
-  "Web Dev": [
-    "Nuxt",
-    "Vue",
-    "React",
-    "Next.js",
-    "Laravel",
-    "CodeIgniter 4",
-    "HTML",
-    "Flask",
-    "JavaScript",
+  'Web Dev': [
+    'Nuxt',
+    'Vue',
+    'React',
+    'Next.js',
+    'Laravel',
+    'CodeIgniter 4',
+    'HTML',
+    'Flask',
+    'JavaScript'
   ],
-  "Machine Learning": ["TensorFlow", "Scikit-learn", "Python"],
-  Data: ["SQL", "PostgreSQL", "ETL", "Pandas", "NumPy"],
-  "Computer Vision": ["OpenCV", "TensorFlow", "Pillow"],
-  "AR / Unity": ["Unity", "C#", "AR Foundation"],
-  Python: ["Python", "Flask", "Streamlit"],
-};
+  'Machine Learning': ['TensorFlow', 'Scikit-learn', 'Python'],
+  'Data': ['SQL', 'PostgreSQL', 'ETL', 'Pandas', 'NumPy'],
+  'Computer Vision': ['OpenCV', 'TensorFlow', 'Pillow'],
+  'AR / Unity': ['Unity', 'C#', 'AR Foundation'],
+  'Python': ['Python', 'Flask', 'Streamlit']
+}
 
-const activeFilter = ref(null);
-const isExiting = ref(false);
-const gridRef = ref(null);
-const displayedProjects = ref([...projects]);
+const activeFilter = ref(null)
+const isExiting = ref(false)
+const gridRef = ref(null)
+const displayedProjects = ref([...projects])
 
 // Row reveal — pass gridRef agar scope observe hanya di dalam grid
-const { reObserve } = useRowReveal(gridRef);
+const { reObserve } = useRowReveal(gridRef)
 
 // Computed untuk grouping per row
 const displayedRows = computed(() => {
-  const rows = [];
-  const list = displayedProjects.value;
+  const rows = []
+  const list = displayedProjects.value
   for (let i = 0; i < list.length; i += 3) {
-    rows.push(list.slice(i, i + 3));
+    rows.push(list.slice(i, i + 3))
   }
-  return rows;
-});
+  return rows
+})
 
 const sectionTitle = computed(() =>
-  activeFilter.value ? `${activeFilter.value} Projects` : "All Projects",
-);
+  activeFilter.value ? `${activeFilter.value} Projects` : 'All Projects'
+)
 
 // Filter dengan sequential animation
 const setFilter = async (label) => {
   // 1. Fade out semua row yang ada
-  isExiting.value = true;
-  const rows = gridRef.value?.querySelectorAll(".reveal-row");
+  isExiting.value = true
+  const rows = gridRef.value?.querySelectorAll('.reveal-row')
   rows?.forEach((row, i) => {
-    row.style.transition = `opacity 0.25s ease ${i * 0.04}s, transform 0.25s ease ${i * 0.04}s`;
-    row.style.opacity = "0";
-    row.style.transform = "translateY(-12px)";
-  });
+    row.style.transition = `opacity 0.25s ease ${i * 0.04}s, transform 0.25s ease ${i * 0.04}s`
+    row.style.opacity = '0'
+    row.style.transform = 'translateY(-12px)'
+  })
 
   // 2. Tunggu exit selesai
-  await new Promise((resolve) => setTimeout(resolve, 350));
+  await new Promise(resolve => setTimeout(resolve, 350))
 
   // 3. Update data
-  activeFilter.value = activeFilter.value === label ? null : label;
-  const allowed = filterMap[activeFilter.value] ?? [];
+  activeFilter.value = activeFilter.value === label ? null : label
+  const allowed = filterMap[activeFilter.value] ?? []
   displayedProjects.value = activeFilter.value
-    ? projects.filter((p) => p.tech.some((t) => allowed.includes(t)))
-    : [...projects];
+    ? projects.filter(p => p.tech.some(t => allowed.includes(t)))
+    : [...projects]
 
   // 4. Tunggu DOM render dengan data baru
-  await nextTick();
+  await nextTick()
 
   // 5. Reset inline style — biarkan CSS class yang handle
-  gridRef.value?.querySelectorAll(".reveal-row").forEach((row) => {
-    row.style.transition = "";
-    row.style.opacity = "";
-    row.style.transform = "";
+  gridRef.value?.querySelectorAll('.reveal-row').forEach((row) => {
+    row.style.transition = ''
+    row.style.opacity = ''
+    row.style.transform = ''
     // Reset class agar bisa animate masuk lagi
-    row.classList.remove("reveal-row-visible");
-  });
+    row.classList.remove('reveal-row-visible')
+  })
 
   // 6. Re-observe rows baru dengan delay kecil
-  await nextTick();
+  await nextTick()
   setTimeout(() => {
-    reObserve();
-    isExiting.value = false;
-  }, 50);
-};
+    reObserve()
+    isExiting.value = false
+  }, 50)
+}
 
 // Entrance animation saat component mount
-const sectionRef = ref(null);
+const sectionRef = ref(null)
 onMounted(() => {
-  if (!sectionRef.value) return;
+  if (!sectionRef.value) return
   const children = sectionRef.value.querySelectorAll(
-    ":scope > header, :scope > section",
-  );
+    ':scope > header, :scope > section'
+  )
   children.forEach((el, i) => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(24px)";
-    el.style.transition = `opacity 0.6s ease ${i * 0.12}s, transform 0.6s ease ${i * 0.12}s`;
+    el.style.opacity = '0'
+    el.style.transform = 'translateY(24px)'
+    el.style.transition = `opacity 0.6s ease ${i * 0.12}s, transform 0.6s ease ${i * 0.12}s`
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        el.style.opacity = "1";
-        el.style.transform = "translateY(0)";
-      });
-    });
-  });
-});
+        el.style.opacity = '1'
+        el.style.transform = 'translateY(0)'
+      })
+    })
+  })
+})
 </script>

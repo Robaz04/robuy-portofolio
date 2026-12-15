@@ -35,13 +35,65 @@
           {{ item.label }}
         </button>
       </div>
-      <NuxtLink
-        to="/cv/CV_Robby.pdf"
-        target="_blank"
-        class="hidden md:block bg-gradient-to-r from-primary to-secondary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
-      >
-        CV
-      </NuxtLink>
+      <div class="hidden md:block relative">
+        <button
+          class="flex items-center gap-3 border-2 border-primary/50 rounded-full backdrop-blur-sm hover:border-primary transition-all duration-300 overflow-hidden bg-surface-container/50 cursor-pointer"
+          @click="toggleDropdown"
+        >
+          <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+            <NuxtImg
+              src="/images/profile/foto2.webp"
+              alt="Profile"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <span class="text-sm font-semibold text-on-surface pr-4">Robby Azwan</span>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <Transition name="dropdown">
+          <div
+            v-if="isDropdownOpen"
+            class="absolute right-0 mt-3 w-64 bg-surface-container border border-outline-variant/30 rounded-2xl shadow-lg backdrop-blur-md overflow-hidden z-50"
+          >
+            <div class="p-2 space-y-1">
+              <!-- My CV -->
+              <NuxtLink
+                to="/cv/CV_Robby.pdf"
+                target="_blank"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface hover:bg-surface-container-high transition-all duration-200 group"
+                @click="isDropdownOpen = false"
+              >
+                <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">description</span>
+                <span class="font-medium text-sm">My CV</span>
+              </NuxtLink>
+
+              <!-- WhatsApp -->
+              <a
+                :href="whatsappLink"
+                target="_blank"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface hover:bg-surface-container-high transition-all duration-200 group"
+                @click="isDropdownOpen = false"
+              >
+                <span class="material-symbols-outlined text-green-500 group-hover:scale-110 transition-transform">chat</span>
+                <span class="font-medium text-sm">WhatsApp Me</span>
+              </a>
+
+              <!-- Divider -->
+              <div class="h-px bg-outline-variant/20 my-1" />
+
+              <!-- Close Tab -->
+              <button
+                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface hover:bg-surface-container-high transition-all duration-200 group"
+                @click="closeTab"
+              >
+                <span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">close</span>
+                <span class="font-medium text-sm">Close Tab</span>
+              </button>
+            </div>
+          </div>
+        </Transition>
+      </div>
 
       <!-- Tombol Hamburger (Otomatis di kanan saat HP, ditambahkan event click) -->
       <button
@@ -109,7 +161,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 defineProps({
   activeView: { type: String, default: 'home' }
@@ -127,9 +179,52 @@ const navItems = [
 // State tambahan untuk mengontrol buka/tutup menu HP
 const isOpen = ref(false)
 
+// Dropdown state
+const isDropdownOpen = ref(false)
+
+// WhatsApp link
+const whatsappLink = computed(() => {
+  const phone = '6281384310179'
+  const message = encodeURIComponent('Halo, saya ingin berdiskusi lebih lanjut terkait suatu project dengan Anda, apakah Anda memiliki waktu luang?')
+  return `https://wa.me/${phone}?text=${message}`
+})
+
+// Toggle dropdown
+const toggleDropdown = () => {
+  isDropdownOpen.value = !isDropdownOpen.value
+}
+
+// Close tab function
+const closeTab = () => {
+  window.close()
+  // Jika window.close() tidak bekerja (tab dibuka manual), tampilkan pesan
+  setTimeout(() => {
+    if (!window.closed) {
+      alert('Please close this tab manually using Ctrl+W or Cmd+W')
+    }
+  }, 100)
+}
+
 // Fungsi untuk navigasi di HP (pindah halaman sekaligus menutup aside)
 const handleMobileNavigate = (view) => {
   emit('navigate', view)
   isOpen.value = false
 }
 </script>
+
+<style scoped>
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: all 0.3s ease;
+}
+
+.dropdown-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+</style>

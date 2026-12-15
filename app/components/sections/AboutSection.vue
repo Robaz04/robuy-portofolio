@@ -17,19 +17,10 @@
         class="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed"
       >
         <p>
-          I am Robby, a Computer Science undergraduate at Universitas
-          Padjadjaran with a strong foundation in full-stack web development,
-          data analytics, and machine learning. Experienced in developing
-          technology solutions through academic, organizational, and
-          project-based activities, with a proven ability to collaborate
-          effectively in multidisciplinary teams.
+          I am Robby, a Computer Science undergraduate at Universitas Padjadjaran and full-stack developer with hands-on industry experience from an internship at RIMBA House, where I migrated four transaction modules of a logistics ERP from Lumen to Node.js, building REST APIs with Express.js, Sequelize, and MySQL and integrating with Accurate Online. Skilled in end-to-end web development, from responsive interfaces with React, Next.js, Vue.js, and Nuxt.js to backend services with Node.js, Laravel, and CodeIgniter.
         </p>
         <p>
-          Recognized for strong leadership, project coordination, and time
-          management skills, enabling the successful delivery of objectives in
-          dynamic environments. Passionate about leveraging technology to solve
-          real-world problems while continuously expanding technical and
-          professional expertise.
+        Experienced in building resilient and maintainable systems, including layered architecture, draft-and-resubmit sync flows, and row-level locking, as well as fixing production bugs across the stack and working in Agile Scrum teams with code reviews and QA testing. A proactive learner eager to contribute to impactful products while continuously growing as a software engineer.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
           <div class="glass-card p-4 rounded-lg text-center">

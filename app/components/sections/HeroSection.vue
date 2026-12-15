@@ -55,7 +55,7 @@
           >
             Get In Touch
           </button>
-          
+
           <!-- Tombol CV -->
           <NuxtLink
             to="/cv/CV_Robby.pdf"

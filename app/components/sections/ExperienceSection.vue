@@ -296,6 +296,36 @@ const toggleDetails = (index) => {
 const data = {
   work: [
     {
+      role: 'Full Stack Developer',
+      org: 'PT Rimba Ananta Vikasa Indonesia',
+      location: 'Jakarta, Indonesia',
+      date: 'Aug 2026 – Nov 2026',
+      type: 'Internship',
+      icon: 'images/logos/rimba.webp',
+      bullets: [
+        'Migrated four transaction modules of the Oaktree logistics ERP (Purchase Return, Purchase Invoice, Cash Advance, and Delivery Letter) from Lumen (PHP) to Node.js, using Express.js, Sequelize, and MySQL, and restructured monolithic controllers into layered routes, controllers, services, and models.',
+        'Improved system resilience by saving documents as drafts with a resubmit feature when Accurate Online sync fails, syncing deleted items, and applying row-level locking to prevent duplicate document numbers.',
+        'Built RESTful API endpoints and PDF document generation with Puppeteer and EJS, while keeping endpoint paths and data formats compatible with the existing Vue.js frontend.',
+        'Resolved production bugs across the stack, including CSRF token handling on the dashboard, master price logic, and journal voucher sync validation, working in Agile Scrum sprints with ClickUp, GitHub pull requests reviewed by a mentor, and QA testing through to completion.'
+      ]
+    },
+    {
+      role: 'Software Engineering Laboratory Assistant',
+      org: 'Informatics Department, Universitas Padjadjaran',
+      location: 'Jatinangor, Sumedang',
+      date: 'Aug 2026 – Dec 2026',
+      type: 'Contract',
+      icon: 'images/logos/unpad.svg',
+      bullets: [
+        'Instructed software engineering courses covering SDLC methodologies, requirement analysis, software architecture, use case diagrams, UI/UX mockup design, DevOps CI/CD deployment, and project management principles for more than 40 students.',
+        'Provided technical guidance and mentorship throughout the development lifecycle of student software projects, from planning and design through implementation and deployment.',
+        'Evaluated and assessed final project presentations and pitches, offering constructive feedback on both technical implementation and business communication aspects.'
+      ],
+      activityPhotos: [
+        'images/experiences/asprak/asprak1.webp'
+      ]
+    },
+    {
       role: 'Web Programming Laboratory Assistant',
       org: 'Informatics Department, Universitas Padjadjaran',
       location: 'Jatinangor, Sumedang',
@@ -428,7 +458,7 @@ const data = {
       icon: 'images/logos/unpad.svg',
       bullets: [
         'Relevant coursework: Data Structures, Algorithms, Machine Learning, Web Engineering.',
-        'Current GPA: 3.86/4.00.'
+        'Current GPA: 3.88/4.00.'
       ]
     },
     {

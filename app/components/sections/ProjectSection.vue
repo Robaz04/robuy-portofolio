@@ -486,6 +486,54 @@ const resumeAutoplay = () => {
 // ── PROJECTS GRID ───────────────────────────────────────────
 const projects = reactive([
   {
+    title: 'MathMentor',
+    description:
+      'An interactive web-based AI math tutor that guides middle school students step-by-step through English arithmetic word problems without leaking final answers. Built with a hybrid architecture combining deterministic rule-based answer assessment in FastAPI and a QLoRA fine-tuned Qwen2.5-Math-1.5B model served from a remote GPU runtime.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'PyTorch', 'Transformers', 'QLoRA', 'Qwen2.5-Math'],
+    icon: 'calculate',
+    year: '2026',
+    photos: [
+      '/images/projects/mathmentor/math1.webp',
+      '/images/projects/mathmentor/math2.webp',
+      '/images/projects/mathmentor/math3.webp'
+    ],
+    activePhoto: 0,
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/MathMentor'
+      }
+    ]
+  },
+  {
+    title: 'Ruang Ujian',
+    description:
+      'An online exam web application with anti-cheating features (tab-switch/fullscreen lock), periodic autosave, deterministic question shuffling per participant, and real-time monitoring dashboard for administrators. Designed to be lightweight and proven to handle dozens of concurrent participants using serverless architecture',
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Zod', 'JWT', 'Vercel'],
+    icon: 'quiz',
+    year: '2026',
+    photos: [
+      '/images/projects/ruangujian/ruangujian1.webp',
+      '/images/projects/ruangujian/ruangujian2.webp',
+      '/images/projects/ruangujian/ruangujian3.webp',
+      '/images/projects/ruangujian/ruangujian4.webp'
+    ],
+    activePhoto: 0,
+    links: [
+      {
+        label: 'GitHub',
+        icon: 'github',
+        url: 'https://github.com/Robaz04/ruang-ujian-rpl'
+      },
+      {
+        label: 'Live',
+        icon: 'deploy',
+        url: 'https://ruang-ujian-rpl.vercel.app'
+      }
+    ]
+  },
+  {
     title: 'SPDS - Sistem Pendeteksi Slot Parkir',
     description:
       'A web-based parking slot detection system built with Streamlit and a CNN model trained on the PKLot dataset.',

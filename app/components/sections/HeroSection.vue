@@ -9,11 +9,8 @@
       <div class="flex flex-col items-start text-left z-10">
         <!-- Badge -->
         <div
-          class="inline-flex items-center space-x-2 bg-surface-container/50 border border-outline-variant/30 rounded-full px-4 py-2 mb-8 mt-8 md:mt-0 backdrop-blur-sm"
+          class="inline-flex items-center space-x-2 border border-outline-variant/30 rounded-full px-4 py-2 mb-8 mt-8 md:mt-0 backdrop-blur-sm animate-badge-pulse"
         >
-          <span
-            class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(208,188,255,0.8)]"
-          />
           <span class="text-sm text-on-surface-variant font-label-md">Open to collaborate</span>
         </div>
 
@@ -42,9 +39,7 @@
         </p>
 
         <!-- CTA -->
-        <div
-          class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6"
-        >
+        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
           <!-- Tombol View My Work -->
           <button
             class="bg-gradient-to-r from-inverse-primary to-primary text-on-primary hover:text-black px-8 py-3 rounded-full font-label-md text-label-md hover:shadow-[0_0_20px_rgba(109,59,215,0.4)] transition-all duration-300 text-center cursor-pointer"
@@ -60,6 +55,16 @@
           >
             Get In Touch
           </button>
+          
+          <!-- Tombol CV -->
+          <NuxtLink
+            to="/cv/CV_Robby.pdf"
+            target="_blank"
+            class="bg-surface-container border border-outline-variant/30 text-on-surface px-8 py-3 rounded-full font-label-md text-label-md hover:border-primary/40 hover:bg-surface-container-high transition-all duration-300 text-center flex items-center justify-center gap-2"
+          >
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            My CV
+          </NuxtLink>
         </div>
       </div>
 
@@ -91,7 +96,7 @@
             class="w-full h-full rounded-2xl overflow-hidden inner-card-shadow transform-3d bg-[#161021]"
           >
             <NuxtImg
-              src="/images/profile/foto2.webp"
+              src="/images/profile/foto3.webp"
               alt="Foto Portofolio"
               class="w-full h-full object-cover rounded-2xl scale-100 group-hover:scale-105 transition-transform duration-500 ease-out"
             />
@@ -150,8 +155,8 @@ const scrollToAbout = () => {
 const roles = [
   'Web Developer',
   'Software Engineer',
-  'Data Enthusiast',
-  'ML Explorer'
+  'Dev & Ops',
+  'Machine Learning'
 ]
 const currentRole = ref(roles[0])
 let interval = null
@@ -260,5 +265,18 @@ const handleMouseLeave = () => {
   to {
     transform: rotate(360deg);
   }
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    background-color: rgba(var(--md-sys-color-surface-container-rgb, 46, 34, 60), 0.3);
+  }
+  50% {
+    background-color: rgba(var(--md-sys-color-surface-container-rgb, 46, 34, 60), 0.7);
+  }
+}
+
+.animate-badge-pulse {
+  animation: badgePulse 2s ease-in-out infinite;
 }
 </style>
